@@ -1,10 +1,15 @@
-import Chief741.Branch
-import Chief741.Cyclic
+import Chief741.Kourovka
+import Chief741.Countable
 
 /-!
 # Chief and composition factors of p-adic congruence subgroups
 
-* `Chief741.theoremA_i` and `Chief741.theoremA_ii` are unconditional.
-* `Chief741.B_of_branch` and `Chief741.Aiii_of_branch` explicitly take
-  the remaining local specialization input. See `Chief741.Data.LocalBranch`.
+Main results in namespace `Chief741`:
+
+* `theoremA` combines `theoremA_i`, `theoremA_ii` and `theoremA_iii`.
+* `theoremB_explicit` includes the minimality of the serial hull in its statement.
+* `kourovka741` exhibits a faithful linear representation, membership in SI
+  and failure of SN for every prime p and every positive level n.
+
+The local comparison needed for Theorem B is proved in `Data.localBranch`.
 -/
