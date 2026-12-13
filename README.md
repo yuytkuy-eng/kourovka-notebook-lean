@@ -1,5 +1,7 @@
 # Chief741
 
+**中文** · [English](README.en.md)
+
 Shifan Yu 的 *Chief and composition factors of p-adic congruence subgroups* 在 Lean 4 中的形式化。对任意素数 p 和正整数 n，研究主同余子群
 
 $$P_n(p)=\ker\bigl(\mathrm{SL}_2(\mathbb Z_p)\longrightarrow\mathrm{SL}_2(\mathbb Z/p^n\mathbb Z)\bigr).$$
