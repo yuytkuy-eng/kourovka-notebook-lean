@@ -37,7 +37,7 @@ A [chief factor](Chief741/Chief.lean) is a section $A/B$ between consecutive nor
 For each $r$, one can choose $h_1,\ldots,h_r$ in $P_n(p)$ whose serial hull $T$ is countable and for which the map
 
 $$
-\operatorname{Hom}(T,\mathrm{SU}(2)) \longrightarrow \mathrm{SU}(2)^r,
+\mathrm{Hom}(T,\mathrm{SU}(2)) \longrightarrow \mathrm{SU}(2)^r,
 \qquad \varphi \longmapsto (\varphi(h_1),\ldots,\varphi(h_r))
 $$
 

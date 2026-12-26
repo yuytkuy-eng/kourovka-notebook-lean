@@ -2,7 +2,7 @@
 
 **中文** · [English](README.en.md)
 
-G. M. Bergman 在[第 20.8 题](https://arxiv.org/pdf/1401.0300v52#page=160)问，若有限秩自由群 $K < H < F$ 满足 $\operatorname{rk}H < \operatorname{rk}K$，并且每个 $K \le L < H$ 都满足 $\operatorname{rk}L \ge \operatorname{rk}K$，那么逐点固定 $K$ 的同态 $H \to F$ 是否只有包含映射？
+G. M. Bergman 在[第 20.8 题](https://arxiv.org/pdf/1401.0300v52#page=160)问，若有限秩自由群 $K < H < F$ 满足 $\mathrm{rk}(H) < \mathrm{rk}(K)$，并且每个 $K \le L < H$ 都满足 $\mathrm{rk}(L) \ge \mathrm{rk}(K)$，那么逐点固定 $K$ 的同态 $H \to F$ 是否只有包含映射？
 
 **答案是否定的。** [主定理 `Equalizer.kourovka_20_8`](Equalizer.lean) 给出两个不同的单射，验证所有假设，并把 $H,K$ 都实现为同一自由群 $F$ 的子群。主定理没有待外部证明的假设。
 
@@ -17,7 +17,7 @@ $$
 
 两个嵌入取自 [J. Lei 与 T. Zhang 的命题 3.3 和构造 4.1](https://arxiv.org/pdf/2604.24502v2#page=9) 的秩三情形。包含映射之外，令 $a\mapsto b$，固定 $x,y$。这给出另一个逐点固定 $K$ 的单射。三群 $F,H,K$ 的秩依次为 $2,3,4$。
 
-关键是排除秩小于四的真中间群。在 $K\le L<H$ 时，$a\notin L$。我们在陪集上读边标记，构造 $16$ 个互异的同态 $L\to C_2$。前三个独立取值来自 $x,y,axa^{-1}$。当 $a^2\in L$ 时，第四个取值来自 $a^2$，否则来自 $a^2ya^{-2}$。三个生成元至多允许 $8$ 个这样的同态。
+关键是排除秩小于四的真中间群。在 $K \le L < H$ 时，有 $a\notin L$。我们在陪集上读边标记，构造 $16$ 个互异的同态 $L\to C_2$。前三个独立取值来自 $x,y,axa^{-1}$。当 $a^2\in L$ 时，第四个取值来自 $a^2$，否则来自 $a^2ya^{-2}$。三个生成元至多允许 $8$ 个这样的同态。
 
 ## 对照代码
 
@@ -32,7 +32,7 @@ $$
 | [Overgroups](Equalizer/Overgroups.lean) | 构造十六个互异同态，计算 `A` 的秩 |
 | [Equalizer](Equalizer.lean) | 传回具体子群，证明两个严格包含、三个秩及固定性 |
 
-`generator_bound` 对任意 $K\le L<H$ 的每个有限生成集给出下界，未假设 $L$ 有限生成。`intermediate_rank` 对有限生成的 $L$ 直接给出 `Group.rank` 下界。
+`generator_bound` 对任意 $K \le L < H$ 的每个有限生成集给出下界，未假设 $L$ 有限生成。`intermediate_rank` 对有限生成的 $L$ 直接给出 `Group.rank` 下界。
 
 ## 复现
 

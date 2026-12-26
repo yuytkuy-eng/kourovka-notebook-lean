@@ -2,7 +2,7 @@
 
 [中文](README.md) · **English**
 
-In [Problem 20.8](https://arxiv.org/pdf/1401.0300v52#page=160), G. M. Bergman considers finite-rank free groups $K < H < F$ with $\operatorname{rk}H < \operatorname{rk}K$ and $\operatorname{rk}L \ge \operatorname{rk}K$ whenever $K \le L < H$. Must inclusion be the only homomorphism $H \to F$ fixing $K$ pointwise?
+In [Problem 20.8](https://arxiv.org/pdf/1401.0300v52#page=160), G. M. Bergman considers finite-rank free groups $K < H < F$ with $\mathrm{rk}(H) < \mathrm{rk}(K)$ and $\mathrm{rk}(L) \ge \mathrm{rk}(K)$ whenever $K \le L < H$. Must inclusion be the only homomorphism $H \to F$ fixing $K$ pointwise?
 
 **No.** [`Equalizer.kourovka_20_8`](Equalizer.lean) gives two distinct embeddings. It verifies every hypothesis for concrete subgroups of the same free group. There are no unproved mathematical hypotheses in the theorem.
 
@@ -17,7 +17,7 @@ $$
 
 The embeddings come from the rank-three case of [J. Lei and T. Zhang, Proposition 3.3 and Construction 4.1](https://arxiv.org/pdf/2604.24502v2#page=9). The second embedding sends $a$ to $b$ and fixes $x,y$. It fixes all of $K$. The ranks of $F,H,K$ are $2,3,4$ respectively.
 
-To prove the intermediate rank condition, take $K\le L<H$. Then $a\notin L$. Edge labels on cosets yield sixteen distinct homomorphisms $L\to C_2$. We can recover three independent bits from the values at $x,y,axa^{-1}$. We recover the fourth from $a^2$ if $a^2\in L$ and from $a^2ya^{-2}$ otherwise. Three generators would allow at most eight homomorphisms.
+To prove the intermediate rank condition, take $K \le L < H$. Then $a\notin L$. Edge labels on cosets yield sixteen distinct homomorphisms $L\to C_2$. We can recover three independent bits from the values at $x,y,axa^{-1}$. We recover the fourth from $a^2$ if $a^2\in L$ and from $a^2ya^{-2}$ otherwise. Three generators would allow at most eight homomorphisms.
 
 ## Reading the code
 
@@ -32,7 +32,7 @@ The target words $x,y$ above are `u,v` in Lean. The source group `D` has abstrac
 | [Overgroups](Equalizer/Overgroups.lean) | Separate sixteen characters and compute the rank of `A`. |
 | [Equalizer](Equalizer.lean) | Transfer the bound to the concrete subgroups and assemble the theorem. |
 
-`generator_bound` bounds every finite generating set for any $K\le L<H$. It makes no finite-generation assumption. For finitely generated $L$, `intermediate_rank` gives the bound in terms of `Group.rank`.
+`generator_bound` bounds every finite generating set for any $K \le L < H$. It makes no finite-generation assumption. For finitely generated $L$, `intermediate_rank` gives the bound in terms of `Group.rank`.
 
 ## Reproduction
 

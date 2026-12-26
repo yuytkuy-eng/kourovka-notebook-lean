@@ -4,7 +4,7 @@
 
 G. M. Bergman 在[《Kourovka Notebook》第 20.11 题](https://arxiv.org/pdf/1401.0300v52#page=161)中问，设 $F\le H$ 是自由群，且存在有限秩中间群。令 $r$ 为中间群的最小秩。秩为 $r$ 的中间群中是否存在最大元和最小元？两个这样的群生成的子群与它们的交是否仍有秩 $r$？
 
-**四问的答案均为肯定。** 所有最小秩中间群组成非空有限子格。$F$ 和 $H$ 都可以有无限秩。
+**四问的答案均为肯定。** 所有最小秩中间群组成非空有限子格。这里 $F$ 和 $H$ 都可以有无限秩。
 
 本工程在 Lean 中验证从有限生成情形到原题的归约，并证明下面的最优界。自由群的已知结果作为[显式假设](#形式化范围)传入。
 
@@ -17,8 +17,8 @@ G. M. Bergman 在[《Kourovka Notebook》第 20.11 题](https://arxiv.org/pdf/14
 $$
 w_H(F)=
 \begin{cases}
-r   & \operatorname{rk} F=r,\\
-r+1 & \operatorname{rk} F>r.
+r   & \mathrm{rk}(F)=r,\\
+r+1 & \mathrm{rk}(F)>r.
 \end{cases}
 $$
 
@@ -52,7 +52,7 @@ theorem of_fg_overgroup (T : FiniteResults H)
 - `finite` 给出最小秩中间群族的有限性。每个这样的群都是代数扩张，故可应用 [Miasnikov、Ventura 和 Weil 的命题 3.7](https://arxiv.org/pdf/math/0610880#page=13)。
 - `stable` 给出生成群和交的封闭性，见 [Jaikin-Zapirain 的推论 1.5](https://arxiv.org/pdf/2403.09515v2#page=3)。
 
-最优界另用 `Diagonal H` 和 `IsMulTorsionFree H`。前者对压缩子群 $K$ 和 $g\notin K$ 给出 $\operatorname{rk}(K\cap g^{-1}Kg)\le 1$，取 $K$ 自身作为检验子群即可由[强惯性推论 3.13](https://arxiv.org/pdf/2403.09515v2#page=15)推出。后者要求正整数次幂映射为单射，在自由群中可由循环约化得到。工程保留了这些假设，未在 Lean 中重新证明它们对自由群成立。Neumann 的陪集覆盖引理直接取自 mathlib。
+最优界另用 `Diagonal H` 和 `IsMulTorsionFree H`。前者对压缩子群 $K$ 和 $g\notin K$ 给出 $\mathrm{rk}(K\cap g^{-1}Kg)\le 1$，取 $K$ 自身作为检验子群即可由[强惯性推论 3.13](https://arxiv.org/pdf/2403.09515v2#page=15)推出。后者要求正整数次幂映射为单射，在自由群中可由循环约化得到。工程保留了这些假设，未在 Lean 中重新证明它们对自由群成立。Neumann 的陪集覆盖引理直接取自 mathlib。
 
 ## 复核
 

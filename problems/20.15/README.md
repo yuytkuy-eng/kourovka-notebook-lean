@@ -8,7 +8,7 @@ G. M. Bergman 在[《Kourovka Notebook》第 20.15 题](https://arxiv.org/pdf/14
 
 ## 主定理
 
-记 $d(G)$ 为忠实置换作用的最小次数，$f(G)$ 为容许 $G$ 嵌入的有限群直积的最少因子数。对无限剩余有限群，三元组 $(d(G), f(G), |G|)=(\kappa,\lambda,\mu)$ 恰好取遍
+记 $d(G)$ 为忠实置换作用的最小次数，记 $f(G)$ 为容许 $G$ 嵌入的有限群直积的最少因子数。对无限剩余有限群，三元组 $(d(G), f(G), |G|)=(\kappa,\lambda,\mu)$ 恰好取遍
 
 $$
 \aleph_0\leq\kappa\leq\lambda\leq\mu\leq 2^\kappa.
@@ -26,7 +26,7 @@ theorem triple_spectrum (I X Y : Type u) [Infinite I] :
       #I ≤ #X ∧ #X ≤ #Y ∧ #Y ≤ 2 ^ #I
 ```
 
-`#I`、`#X`、`#Y` 分别代表 $\kappa$、$\lambda$、$\mu$。[Degrees](Bergman/Construction.lean) 的四个字段分别给出两种嵌入及其最小性。其中的有限群直积嵌入已经蕴含剩余有限性。[Statement.lean](Statement.lean) 打印定义、定理和公理依赖。
+`#I`、`#X`、`#Y` 分别代表 $\kappa,\lambda,\mu$。[Degrees](Bergman/Construction.lean) 的四个字段分别给出两种嵌入及其最小性。其中的有限群直积嵌入已经蕴含剩余有限性。[Statement.lean](Statement.lean) 打印定义、定理和公理依赖。
 
 | 定理 | 内容 |
 | --- | --- |

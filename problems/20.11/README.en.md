@@ -2,7 +2,7 @@
 
 [中文](README.md) · **English**
 
-In [Problem 20.11 of the Kourovka Notebook](https://arxiv.org/pdf/1401.0300v52#page=161), G. M. Bergman considers free groups $F\le H$ with a finite-rank intermediate subgroup. Let $r$ be the least possible rank of such a subgroup. Do the rank-$r$ overgroups of $F$ in $H$ have a greatest and a least member? Do the join and the intersection of any two of them still have rank $r$?
+In [Problem 20.11 of the Kourovka Notebook](https://arxiv.org/pdf/1401.0300v52#page=161), G. M. Bergman considers free groups $F\le H$ with a finite-rank intermediate subgroup. Let $r$ be the least possible rank of such a subgroup. Do the intermediate subgroups of rank $r$ have a greatest and a least member? Do the join and the intersection of any two of them still have rank $r$?
 
 **All four answers are affirmative.** The minimizers form a nonempty finite sublattice. Both $F$ and $H$ may have infinite rank.
 
@@ -17,8 +17,8 @@ The theorem [`sharp`](MinimalRank/Sharp.lean) determines the minimum witness siz
 $$
 w_H(F)=
 \begin{cases}
-r   & \operatorname{rk} F=r,\\
-r+1 & \operatorname{rk} F>r.
+r   & \mathrm{rk}(F)=r,\\
+r+1 & \mathrm{rk}(F)>r.
 \end{cases}
 $$
 
@@ -52,7 +52,7 @@ Import `MinimalRank.Core` for the original four questions. The two fields of `Fi
 - `finite` states finiteness of the family of minimizers. Each is an algebraic extension, so the claim follows from [Miasnikov, Ventura and Weil, Proposition 3.7](https://arxiv.org/pdf/math/0610880#page=13).
 - `stable` gives closure under join and meet by [Jaikin-Zapirain, Corollary 1.5](https://arxiv.org/pdf/2403.09515v2#page=3).
 
-The sharp bounds additionally use `Diagonal H` and `IsMulTorsionFree H`. The former says $\operatorname{rk}(K\cap g^{-1}Kg)\le 1$ for a compressed subgroup $K$ and $g\notin K$. This follows by taking $K$ itself as the test subgroup in [Jaikin-Zapirain's strong inertia result, Corollary 3.13](https://arxiv.org/pdf/2403.09515v2#page=15). The latter requires injectivity of positive power maps, which follows in a free group by cyclic reduction. The project leaves these free-group facts as parameters. Neumann's coset-covering lemma comes from mathlib.
+The sharp bounds additionally use `Diagonal H` and `IsMulTorsionFree H`. The former says $\mathrm{rk}(K\cap g^{-1}Kg)\le 1$ for a compressed subgroup $K$ and $g\notin K$. This follows by taking $K$ itself as the test subgroup in [Jaikin-Zapirain's strong inertia result, Corollary 3.13](https://arxiv.org/pdf/2403.09515v2#page=15). The latter requires injectivity of positive power maps, which follows in a free group by cyclic reduction. The project leaves these free-group facts as parameters. Neumann's coset-covering lemma comes from mathlib.
 
 ## Verification
 
