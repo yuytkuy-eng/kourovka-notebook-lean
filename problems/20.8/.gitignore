@@ -1,0 +1,9 @@
+/.lake/
+/note/
+/audit.txt
+*.olean
+*.ilean
+*.trace
+*.log
+*.aux
+*.out
